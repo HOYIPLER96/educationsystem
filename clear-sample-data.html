@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clear Sample Data</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        button {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px;
+        }
+        button:hover {
+            background: #c82333;
+        }
+        .success {
+            background: #28a745;
+        }
+        .success:hover {
+            background: #218838;
+        }
+        .info {
+            background: #17a2b8;
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧹 Clear Sample Data</h1>
+        <p>This tool will clear all sample data and reset the system to empty state.</p>
+        
+        <div class="info">
+            <strong>Current Data:</strong><br>
+            Students: <span id="studentCount">0</span><br>
+            Payments: <span id="paymentCount">0</span><br>
+            Collections: <span id="collectionCount">0</span>
+        </div>
+        
+        <button onclick="clearAllData()">🗑️ Clear All Data</button>
+        <button onclick="clearSampleData()" class="success">✨ Clear Sample Data Only</button>
+        <button onclick="checkData()">🔍 Check Data</button>
+        
+        <div id="result" style="margin-top: 20px; padding: 10px; border-radius: 5px; display: none;"></div>
+    </div>
+
+    <script>
+        function checkData() {
+            const students = JSON.parse(localStorage.getItem('students') || '[]');
+            const payments = JSON.parse(localStorage.getItem('payments') || '[]');
+            const collections = JSON.parse(localStorage.getItem('collections') || '[]');
+            
+            document.getElementById('studentCount').textContent = students.length;
+            document.getElementById('paymentCount').textContent = payments.length;
+            document.getElementById('collectionCount').textContent = collections.length;
+            
+            showResult(`Data checked: ${students.length} students, ${payments.length} payments, ${collections.length} collections`, 'info');
+        }
+        
+        function clearAllData() {
+            if (confirm('Are you sure you want to clear ALL data? This cannot be undone!')) {
+                localStorage.clear();
+                showResult('All data cleared successfully!', 'success');
+                checkData();
+            }
+        }
+        
+        function clearSampleData() {
+            // Clear all data and initialize with empty arrays
+            localStorage.setItem('students', JSON.stringify([]));
+            localStorage.setItem('payments', JSON.stringify([]));
+            localStorage.setItem('collections', JSON.stringify([]));
+            localStorage.setItem('deletedRecords', JSON.stringify([]));
+            
+            showResult('Sample data cleared! System reset to empty state.', 'success');
+            checkData();
+        }
+        
+        function showResult(message, type) {
+            const result = document.getElementById('result');
+            result.textContent = message;
+            result.className = type;
+            result.style.display = 'block';
+        }
+        
+        // Check data on page load
+        checkData();
+    </script>
+</body>
+</html>

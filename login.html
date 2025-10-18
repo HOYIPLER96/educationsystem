@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Collection Management System - Login</title>
+    <link rel="stylesheet" href="./login-style.css">
+    
+    <!-- PWA Meta Tags -->
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Collection App">
+    <link rel="apple-touch-icon" href="./icon.svg">
+    
+    <!-- PWA Icons -->
+    <link rel="icon" type="image/svg+xml" href="./icon.svg">
+    <link rel="icon" type="image/png" sizes="192x192" href="./icon.svg">
+    <link rel="icon" type="image/png" sizes="512x512" href="./icon.svg">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="logo">
+                    <span class="logo-icon">📚</span>
+                    <h1>Smart Collection Management System</h1>
+                </div>
+                <p class="subtitle">Education Center Edition</p>
+            </div>
+            
+            <form class="login-form" id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" placeholder="Enter username" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Enter password" required>
+                </div>
+                
+                <button type="submit" class="login-btn">
+                    <span class="btn-icon">🔐</span>
+                    Login
+                </button>
+                
+                <div class="error-message" id="errorMessage" style="display: none;">
+                    ❌ Invalid username or password, please try again
+                </div>
+            </form>
+            
+            <div class="login-footer">
+                <p>© 2024 Smart Collection Management System</p>
+            </div>
+        </div>
+    </div>
+    
+    <script src="./login-script.js"></script>
+    <script src="./pwa-install.js"></script>
+    <script>
+        // Vercel Speed Insights
+        if (typeof window !== 'undefined') {
+            import('https://unpkg.com/@vercel/speed-insights@1.0.0/dist/index.js')
+                .then(({ inject }) => inject())
+                .catch(() => {
+                    // Fallback for older browsers or if CDN fails
+                    console.log('Speed Insights not available');
+                });
+        }
+    </script>
+</body>
+</html>
+
+

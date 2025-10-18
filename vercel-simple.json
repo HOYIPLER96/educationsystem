@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "name": "smart-collection-system",
+  "builds": [
+    {
+      "src": "**/*",
+      "use": "@vercel/static"
+    }
+  ]
+}

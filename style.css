@@ -1,0 +1,393 @@
+/* 古风主题样式 */
+:root {
+  /* 古风配色 */
+  --bg: linear-gradient(135deg, #fef7e0 0%, #f5f1e8 100%);
+  --bg-solid: #fef7e0;
+  --text: #2c1810;
+  --muted: #8b7355;
+  --primary: #d2691e;
+  --secondary: #8b4513;
+  --accent: #daa520;
+  --border: #d2b48c;
+  --card: #ffffff;
+  --card-bg: rgba(255, 255, 255, 0.9);
+  --shadow: rgba(139, 115, 85, 0.2);
+  --success: #228b22;
+  --warning: #ff8c00;
+  --info: #4169e1;
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: "Noto Serif CJK SC", "Source Han Serif SC", "思源宋体", "宋体", serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.8;
+  position: relative;
+}
+
+/* 古风背景装饰 */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(circle at 20% 80%, rgba(210, 105, 30, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(218, 165, 32, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 40% 40%, rgba(139, 69, 19, 0.05) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.page-header {
+  padding: 40px 20px 30px;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--primary) 100%);
+  border-bottom: 3px solid var(--secondary);
+  position: relative;
+  overflow: hidden;
+}
+
+.page-header::before {
+  content: '📜';
+  position: absolute;
+  top: 10px;
+  right: 30px;
+  font-size: 40px;
+  opacity: 0.3;
+}
+
+.page-header::after {
+  content: '🌸';
+  position: absolute;
+  bottom: 10px;
+  left: 30px;
+  font-size: 30px;
+  opacity: 0.3;
+}
+
+.page-header h1 {
+  margin: 0 0 8px;
+  font-size: 36px;
+  font-weight: bold;
+  color: white;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+  text-align: center;
+  letter-spacing: 2px;
+}
+
+.subtitle { 
+  color: rgba(255,255,255,0.9); 
+  margin: 0; 
+  text-align: center;
+  font-size: 18px;
+  font-weight: 500;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+}
+
+.container { 
+  max-width: 1000px; 
+  margin: 0 auto; 
+  padding: 30px 20px;
+}
+
+.lesson-section, .qa-section {
+  background: var(--card-bg);
+  border: 2px solid var(--border);
+  border-radius: 15px;
+  padding: 25px 30px;
+  margin: 25px 0;
+  box-shadow: 0 8px 25px var(--shadow);
+  position: relative;
+  backdrop-filter: blur(10px);
+}
+
+.lesson-section::before {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: linear-gradient(45deg, var(--accent), var(--primary), var(--secondary), var(--accent));
+  border-radius: 15px;
+  z-index: -1;
+  opacity: 0.1;
+}
+
+.lesson-section h2, .qa-section h2 { 
+  margin-top: 0; 
+  color: var(--secondary);
+  font-size: 24px;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.lesson-section h2::after, .qa-section h2::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--primary));
+  border-radius: 2px;
+}
+
+.original p, .translation p { margin: 15px 0; }
+
+/* Ruby (pinyin) styling */
+ruby { ruby-position: over; }
+rt {
+  font-size: 0.7em;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.qa-group { margin: 20px 0 0; }
+.question-list, .fill-list { 
+  padding-left: 25px; 
+}
+.q-text { 
+  font-weight: 600; 
+  color: var(--secondary);
+  margin-bottom: 8px;
+}
+.answer { 
+  color: var(--success); 
+  margin-top: 8px; 
+  font-weight: 500;
+  padding: 8px 12px;
+  background: rgba(34, 139, 34, 0.1);
+  border-radius: 8px;
+  border-left: 4px solid var(--success);
+}
+
+.controls { 
+  margin-top: 25px; 
+  display: flex; 
+  gap: 12px; 
+  flex-wrap: wrap; 
+  justify-content: center;
+}
+
+button { 
+  appearance: none; 
+  border: 2px solid;
+  background: white;
+  color: var(--text);
+  padding: 12px 20px; 
+  border-radius: 25px; 
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+  transition: left 0.5s ease;
+}
+
+button:hover::before {
+  left: 100%;
+}
+
+button:hover { 
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+}
+
+button#toggle-answers { 
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white; 
+  border-color: var(--secondary);
+}
+
+button.secondary { 
+  background: linear-gradient(135deg, var(--accent), #f4a460);
+  color: white;
+  border-color: var(--accent);
+}
+
+button:nth-child(3) {
+  background: linear-gradient(135deg, var(--success), #32cd32);
+  color: white;
+  border-color: var(--success);
+}
+
+button:nth-child(4) {
+  background: linear-gradient(135deg, var(--warning), #ffa500);
+  color: white;
+  border-color: var(--warning);
+}
+
+button:nth-child(5) {
+  background: linear-gradient(135deg, var(--info), #6495ed);
+  color: white;
+  border-color: var(--info);
+}
+
+.page-footer { 
+  text-align: center; 
+  color: var(--muted); 
+  padding: 30px 20px;
+  background: var(--card-bg);
+  border-top: 2px solid var(--border);
+  margin-top: 40px;
+}
+
+/* 古风列表样式 */
+.idiom-list, .quote-list {
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 20px;
+  margin: 15px 0;
+  box-shadow: inset 0 2px 10px rgba(139, 115, 85, 0.1);
+}
+
+.idiom-list li, .quote-list li {
+  margin: 12px 0;
+  padding: 10px 15px;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 8px;
+  border-left: 4px solid var(--accent);
+  transition: all 0.3s ease;
+}
+
+.idiom-list li:hover, .quote-list li:hover {
+  background: rgba(255, 255, 255, 0.8);
+  transform: translateX(5px);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.idiom-list strong, .quote-list strong {
+  color: var(--secondary);
+  font-weight: bold;
+}
+
+/* 翻译区域样式 */
+.translation {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(248, 248, 248, 0.9));
+  border-radius: 12px;
+  padding: 20px;
+  margin: 20px 0;
+  border: 2px solid var(--border);
+  position: relative;
+}
+
+.translation h3 {
+  color: var(--secondary);
+  font-size: 20px;
+  margin-top: 0;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.translation h4 {
+  color: var(--primary);
+  font-size: 16px;
+  margin: 20px 0 10px 0;
+  border-bottom: 2px solid var(--accent);
+  padding-bottom: 5px;
+}
+
+.translation ul {
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 8px;
+  padding: 15px 20px;
+  margin: 10px 0;
+}
+
+.translation li {
+  margin: 8px 0;
+  padding: 5px 0;
+  border-bottom: 1px dotted var(--border);
+}
+
+.translation li:last-child {
+  border-bottom: none;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .page-header h1 {
+    font-size: 28px;
+  }
+  
+  .subtitle {
+    font-size: 16px;
+  }
+  
+  .lesson-section, .qa-section {
+    padding: 20px 15px;
+    margin: 20px 0;
+  }
+  
+  .lesson-section h2, .qa-section h2 {
+    font-size: 20px;
+  }
+  
+  .controls {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  button {
+    width: 200px;
+    margin: 5px 0;
+  }
+}
+
+/* 打印样式 */
+@media print {
+  body {
+    background: white;
+  }
+  
+  .page-header {
+    background: white;
+    color: black;
+    border-bottom: 2px solid black;
+  }
+  
+  .page-header h1, .subtitle {
+    color: black;
+    text-shadow: none;
+  }
+  
+  .lesson-section, .qa-section {
+    background: white;
+    border: 1px solid black;
+    box-shadow: none;
+  }
+  
+  button {
+    display: none;
+  }
+  
+  .answer {
+    background: none;
+    border-left: none;
+    color: black;
+  }
+}
+
+

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Collection Management System - Dashboard</title>
+    <link rel="stylesheet" href="./system-style.css">
+    
+    <!-- PWA Meta Tags -->
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Collection App">
+    <link rel="apple-touch-icon" href="./icon.svg">
+    
+    <!-- PWA Icons -->
+    <link rel="icon" type="image/svg+xml" href="./icon.svg">
+    <link rel="icon" type="image/png" sizes="192x192" href="./icon.svg">
+    <link rel="icon" type="image/png" sizes="512x512" href="./icon.svg">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <span class="brand-icon">📚</span>
+                <span class="brand-text">Smart Collection Management System</span>
+            </div>
+            <div class="nav-menu">
+                <a href="./dashboard.html" class="nav-link active">🏠 Dashboard</a>
+                <a href="./students.html" class="nav-link">👥 Student Management</a>
+                <a href="./messages.html" class="nav-link">💬 Collection Records</a>
+                <a href="./records.html" class="nav-link">📋 Payment Records</a>
+                <a href="./settings.html" class="nav-link">⚙️ Settings</a>
+                <button class="logout-btn" onclick="logout()">🚪 Logout</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主内容区域 -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1>📊 Real-time Statistics Overview</h1>
+                <p>Welcome back! This is your collection management system dashboard</p>
+            </div>
+
+            <!-- Statistics Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-info">
+                        <h3 id="totalStudents">0</h3>
+                        <p>Total Students</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-info">
+                        <h3 id="totalAmount">RM0</h3>
+                        <p>Total Amount</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⏰</div>
+                    <div class="stat-info">
+                        <h3 id="pendingCount">0</h3>
+                        <p>Pending Collections</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-info">
+                        <h3 id="completedCount">0</h3>
+                        <p>Completed</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <h2>🚀 Quick Actions</h2>
+                <div class="action-buttons">
+                    <button class="action-btn" onclick="window.location.href='./students.html'">
+                        <span class="btn-icon">👥</span>
+                        View Student List
+                    </button>
+                    <button class="action-btn" onclick="window.location.href='./messages.html'">
+                        <span class="btn-icon">💬</span>
+                        Send Collection Messages
+                    </button>
+                    <button class="action-btn" onclick="window.location.href='./records.html'">
+                        <span class="btn-icon">📋</span>
+                        View Payment Records
+                    </button>
+                    <button class="action-btn" onclick="showPaymentModal()">
+                        <span class="btn-icon">💰</span>
+                        Record Payment
+                    </button>
+                </div>
+            </div>
+
+            <!-- Recent Activities -->
+            <div class="recent-activities">
+                <h2>📈 Recent Activities</h2>
+                <div class="activity-list" id="recentActivitiesList">
+                    <div class="no-activity">
+                        <p>No recent activity records</p>
+                        <small>The system will automatically record your operations</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Collection Progress -->
+            <div class="collection-progress">
+                <h2>📊 Collection Progress</h2>
+                <div class="progress-stats">
+                    <div class="progress-item">
+                        <div class="progress-label">Monthly Completion Rate</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 0%"></div>
+                        </div>
+                        <div class="progress-value">0%</div>
+                    </div>
+                    <div class="progress-item">
+                        <div class="progress-label">Average Collection Days</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 0%"></div>
+                        </div>
+                        <div class="progress-value">0 days</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Payment Record Modal -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>💰 Record Payment</h3>
+                <button class="close-btn" onclick="closePaymentModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Select Student</label>
+                    <select id="studentSelect">
+                        <option value="">Please select a student</option>
+                        <!-- Student options will be populated dynamically -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Payment Amount</label>
+                    <input type="number" id="paymentAmount" placeholder="Enter payment amount">
+                </div>
+                <div class="form-group">
+                    <label>Payment Method</label>
+                    <div class="payment-methods">
+                        <label class="radio-label">
+                            <input type="radio" name="paymentMethod" value="bank" checked>
+                            <span>Bank Transfer</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="paymentMethod" value="cash">
+                            <span>Cash</span>
+                        </label>
+                        <label class="radio-label">
+                            <input type="radio" name="paymentMethod" value="online">
+                            <span>Online Payment</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Notes</label>
+                    <textarea id="paymentNote" placeholder="Enter optional notes"></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closePaymentModal()">Cancel</button>
+                <button class="btn-primary" onclick="confirmPayment()">Confirm Payment</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="./system-script.js"></script>
+    <script src="./pwa-install.js"></script>
+    <script>
+        // 页面加载时更新仪表板数据
+        document.addEventListener('DOMContentLoaded', function() {
+            // 延迟更新，确保页面完全加载
+            setTimeout(() => {
+                updateDashboard(); // 更新仪表板数据
+                updateRecentActivities(); // 更新最近活动
+            }, 100);
+        });
+    </script>
+    <script>
+        // Vercel Speed Insights
+        if (typeof window !== 'undefined') {
+            import('https://unpkg.com/@vercel/speed-insights@1.0.0/dist/index.js')
+                .then(({ inject }) => inject())
+                .catch(() => {
+                    // Fallback for older browsers or if CDN fails
+                    console.log('Speed Insights not available');
+                });
+        }
+    </script>
+</body>
+</html>

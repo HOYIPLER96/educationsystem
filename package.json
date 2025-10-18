@@ -1,0 +1,58 @@
+{
+  "name": "smart-collection-management-system",
+  "version": "1.0.0",
+  "description": "A Progressive Web App for managing student fee collections with intelligent features and WhatsApp integration",
+  "main": "login.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "serve": "npx serve . -p 3000",
+    "dev": "npx live-server --port=3000 --open=login.html",
+    "deploy": "vercel --prod",
+    "deploy:preview": "vercel",
+    "test": "echo 'Open test-paths.html in browser'"
+  },
+  "keywords": [
+    "pwa",
+    "collection-management",
+    "student-management",
+    "whatsapp-integration",
+    "progressive-web-app",
+    "education",
+    "tuition",
+    "payment-tracking",
+    "malaysia",
+    "ringgit"
+  ],
+  "author": "Smart Collection System",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/smart-collection-system.git"
+  },
+  "dependencies": {
+    "@vercel/speed-insights": "^1.0.0"
+  },
+  "devDependencies": {
+    "live-server": "^1.2.2",
+    "serve": "^14.2.1",
+    "vercel": "^32.0.0"
+  },
+  "engines": {
+    "node": ">=16.0.0",
+    "npm": ">=8.0.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead",
+    "not ie 11"
+  ],
+  "pwa": {
+    "name": "Smart Collection Management System",
+    "short_name": "Collection App",
+    "theme_color": "#667eea",
+    "background_color": "#f5f7fa",
+    "display": "standalone",
+    "start_url": "/"
+  }
+}
